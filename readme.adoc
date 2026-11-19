@@ -1,0 +1,105 @@
+= Restaurant Management
+<Name 1>, <Name 2>, <Name 3>, <Name 4>
+:toc:
+:icons: font
+
+== Projektbeschreibung
+
+Backend mit REST-API für die Verwaltung eines Restaurants: Gäste reservieren Tische, das Servicepersonal nimmt Bestellungen auf und kassiert, die Restaurantleitung wertet Umsätze aus.
+Umgesetzt mit JPA (Hibernate), Repository Pattern und einem use-case-orientierten Client.
+
+== ERD
+
+[plantuml]
+----
+@startuml
+skinparam linetype ortho
+hide empty members
+
+entity person {
+  * id : bigint <<PK>>
+  {field} * first_name : varchar(255)
+  {field} * last_name : varchar(255)
+  {field} email : varchar(255) <<UK>>
+  {field} phone : varchar(255)
+}
+
+entity customer {
+  * id : bigint <<PK, FK>>
+  * loyalty_points : integer
+  registered_since : date
+}
+
+entity employee {
+  * id : bigint <<PK, FK>>
+  hire_date : date
+  {field} hourly_wage : decimal(8,2)
+  {field} * role : varchar(20)
+}
+
+entity area {
+  * id : bigint <<PK>>
+  {field} * name : varchar(255) <<UK>>
+  * smoking_allowed : boolean
+}
+
+entity restaurant_table {
+  * id : bigint <<PK>>
+  * table_number : integer <<UK>>
+  * seats : integer
+  * area_id : bigint <<FK>>
+}
+
+entity reservation {
+  * id : bigint <<PK>>
+  * customer_id : bigint <<FK>>
+  * table_id : bigint <<FK>>
+  * reserved_from : timestamp
+  * reserved_to : timestamp
+  * party_size : integer
+  {field} * status : varchar(20)
+}
+
+entity orders {
+  * id : bigint <<PK>>
+  * table_id : bigint <<FK>>
+  * waiter_id : bigint <<FK>>
+  customer_id : bigint <<FK>>
+  * created_at : timestamp
+  {field} * status : varchar(20)
+}
+
+entity order_item {
+  * order_id : bigint <<PK, FK>>
+  * menu_item_id : bigint <<PK, FK>>
+  * quantity : integer
+  {field} * unit_price : decimal(8,2)
+  {field} note : varchar(255)
+}
+
+entity menu_item {
+  * id : bigint <<PK>>
+  {field} * name : varchar(255)
+  {field} * price : decimal(8,2)
+  * available : boolean
+  * category_id : bigint <<FK>>
+}
+
+entity menu_category {
+  * id : bigint <<PK>>
+  {field} * name : varchar(255) <<UK>>
+}
+
+person ||--o| customer : "is a"
+person ||--o| employee : "is a"
+area ||--o{ restaurant_table : contains
+customer ||--o{ reservation : books
+restaurant_table ||--o{ reservation : "reserved for"
+restaurant_table ||--o{ orders : "served at"
+employee ||--o{ orders : serves
+customer |o--o{ orders : places
+orders ||--o{ order_item : contains
+menu_item ||--o{ order_item : "ordered as"
+menu_category ||--o{ menu_item : groups
+@enduml
+----
