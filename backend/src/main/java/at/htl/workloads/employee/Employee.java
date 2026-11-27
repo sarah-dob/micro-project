@@ -4,6 +4,8 @@ import at.htl.workloads.person.Person;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -17,8 +19,9 @@ public class Employee extends Person {
     @Column(nullable = true, precision = 8, scale = 2)
     private BigDecimal hourlyWage;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private String role;
+    private EmployeeRole role;
 
     public Employee() {
     }
@@ -39,11 +42,7 @@ public class Employee extends Person {
         this.hourlyWage = hourlyWage;
     }
 
-    public String getRole() {
-        return role;
-    }
+    public EmployeeRole getRole() { return role; }
 
-    public void setRole(String role) {
-        this.role = role;
-    }
+    public void setRole(EmployeeRole role) { this.role = role; }
 }
