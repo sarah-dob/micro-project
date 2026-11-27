@@ -11,6 +11,7 @@ import at.htl.workloads.orderitem.OrderItem;
 import at.htl.workloads.reservation.Reservation;
 import at.htl.workloads.reservation.ReservationStatus;
 import at.htl.workloads.restauranttable.RestaurantTable;
+import at.htl.workloads.employee.EmployeeRole;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
@@ -127,7 +128,7 @@ class PersistenceTest {
         e.setFirstName("Max");
         e.setLastName("Mustermann");
         e.setEmail("max." + System.nanoTime() + "@example.com");
-        e.setRole("WAITER");
+        e.setRole(EmployeeRole.WAITER);
         e.setHireDate(LocalDate.of(2024, 1, 15));
         e.setHourlyWage(new BigDecimal("15.00"));
         em.persist(e);
