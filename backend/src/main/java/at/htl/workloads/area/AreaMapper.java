@@ -1,9 +1,11 @@
 package at.htl.workloads.area;
 
 import at.htl.model.area.AreaDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class AreaMapper {
-    public static AreaDTO toDto(Area area) {
+    public AreaDTO toDto(Area area) {
         if (area == null) {
             return null;
         }
@@ -15,7 +17,7 @@ public class AreaMapper {
         );
     }
 
-    public static Area toEntity(AreaDTO dto) {
+    public Area toEntity(AreaDTO dto) {
         if (dto == null) {
             return null;
         }
@@ -28,7 +30,7 @@ public class AreaMapper {
         return area;
     }
 
-    public static void updateEntity(Area area, AreaDTO dto) {
+    public void updateEntity(Area area, AreaDTO dto) {
         area.setName(dto.name());
         area.setSmokingAllowed(dto.smokingAllowed());
     }

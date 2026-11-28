@@ -1,9 +1,11 @@
 package at.htl.workloads.customer;
 
 import at.htl.model.customer.CustomerDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class CustomerMapper {
-    public static CustomerDTO toDto(Customer customer) {
+    public CustomerDTO toDto(Customer customer) {
         if (customer == null) return null;
 
         return new CustomerDTO(
@@ -17,7 +19,7 @@ public class CustomerMapper {
         );
     }
 
-    public static Customer toEntity(CustomerDTO dto) {
+    public Customer toEntity(CustomerDTO dto) {
         if (dto == null) return null;
 
         Customer customer = new Customer();
@@ -32,7 +34,7 @@ public class CustomerMapper {
         return customer;
     }
 
-    public static void updateEntity(Customer customer, CustomerDTO dto) {
+    public void updateEntity(Customer customer, CustomerDTO dto) {
         customer.setFirstName(dto.firstName());
         customer.setLastName(dto.lastName());
         customer.setEmail(dto.email());

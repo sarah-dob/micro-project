@@ -1,9 +1,11 @@
 package at.htl.workloads.employee;
 
 import at.htl.model.employee.EmployeeDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class EmployeeMapper {
-    public static EmployeeDTO toDto(Employee employee) {
+    public EmployeeDTO toDto(Employee employee) {
         if (employee == null) return null;
 
         return new EmployeeDTO(
@@ -18,7 +20,7 @@ public class EmployeeMapper {
         );
     }
 
-    public static Employee toEntity(EmployeeDTO dto) {
+    public Employee toEntity(EmployeeDTO dto) {
         if (dto == null) return null;
 
         Employee employee = new Employee();
@@ -34,7 +36,7 @@ public class EmployeeMapper {
         return employee;
     }
 
-    public static void updateEntity(Employee employee, EmployeeDTO dto) {
+    public void updateEntity(Employee employee, EmployeeDTO dto) {
         employee.setFirstName(dto.firstName());
         employee.setLastName(dto.lastName());
         employee.setEmail(dto.email());

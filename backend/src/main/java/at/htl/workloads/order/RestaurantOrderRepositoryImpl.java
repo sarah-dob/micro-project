@@ -2,7 +2,6 @@ package at.htl.workloads.order;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -27,19 +26,16 @@ public class RestaurantOrderRepositoryImpl implements RestaurantOrderRepository{
     }
 
     @Override
-    @Transactional
     public void add(RestaurantOrder restaurantOrder) {
         entityManager.persist(restaurantOrder);
     }
 
     @Override
-    @Transactional
     public RestaurantOrder update(RestaurantOrder restaurantOrder) {
         return entityManager.merge(restaurantOrder);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         RestaurantOrder restaurantOrder = entityManager.find(RestaurantOrder.class, id);
         if (restaurantOrder != null){

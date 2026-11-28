@@ -2,7 +2,6 @@ package at.htl.workloads.reservation;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.time.LocalDateTime;
@@ -26,19 +25,16 @@ public class ReservationRepositoryImpl implements ReservationRepository{
     }
 
     @Override
-    @Transactional
     public void add(Reservation reservation) {
         entityManager.persist(reservation);
     }
 
     @Override
-    @Transactional
     public Reservation update(Reservation reservation) {
         return entityManager.merge(reservation);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         Reservation reservation = entityManager.find(Reservation.class, id);
         if (reservation != null){

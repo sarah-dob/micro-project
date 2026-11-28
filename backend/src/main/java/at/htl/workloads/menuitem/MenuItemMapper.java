@@ -1,9 +1,11 @@
 package at.htl.workloads.menuitem;
 
 import at.htl.model.menuitem.MenuItemDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class MenuItemMapper {
-    public static MenuItemDTO toDto(MenuItem item) {
+    public MenuItemDTO toDto(MenuItem item) {
         if (item == null) return null;
 
         return new MenuItemDTO(
@@ -17,7 +19,7 @@ public class MenuItemMapper {
         );
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             MenuItem item,
             MenuItemDTO dto) {
 

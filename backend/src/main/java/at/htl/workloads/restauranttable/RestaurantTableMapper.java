@@ -1,9 +1,11 @@
 package at.htl.workloads.restauranttable;
 
 import at.htl.model.restauranttable.RestaurantTableDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class RestaurantTableMapper {
-    public static RestaurantTableDTO toDto(RestaurantTable table) {
+    public RestaurantTableDTO toDto(RestaurantTable table) {
         if (table == null) return null;
 
         return new RestaurantTableDTO(
@@ -16,7 +18,7 @@ public class RestaurantTableMapper {
         );
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             RestaurantTable table,
             RestaurantTableDTO dto) {
 

@@ -1,9 +1,11 @@
 package at.htl.workloads.order;
 
 import at.htl.model.restaurantorder.RestaurantOrderDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class RestaurantOrderMapper {
-    public static RestaurantOrderDTO toDto(RestaurantOrder order) {
+    public RestaurantOrderDTO toDto(RestaurantOrder order) {
         if (order == null) return null;
 
         return new RestaurantOrderDTO(
@@ -22,7 +24,7 @@ public class RestaurantOrderMapper {
         );
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             RestaurantOrder order,
             RestaurantOrderDTO dto) {
 

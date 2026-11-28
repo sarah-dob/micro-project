@@ -1,9 +1,11 @@
 package at.htl.workloads.reservation;
 
 import at.htl.model.reservation.ReservationDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class ReservationMapper {
-    public static ReservationDTO toDto(Reservation reservation) {
+    public ReservationDTO toDto(Reservation reservation) {
         if (reservation == null) return null;
 
         return new ReservationDTO(
@@ -21,7 +23,7 @@ public class ReservationMapper {
         );
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             Reservation reservation,
             ReservationDTO dto) {
 

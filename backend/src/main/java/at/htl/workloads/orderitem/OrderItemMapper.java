@@ -1,9 +1,11 @@
 package at.htl.workloads.orderitem;
 
 import at.htl.model.orderitem.OrderItemDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class OrderItemMapper {
-    public static OrderItemDTO toDto(OrderItem orderItem) {
+    public OrderItemDTO toDto(OrderItem orderItem) {
         if (orderItem == null) return null;
 
         return new OrderItemDTO(
@@ -19,7 +21,7 @@ public class OrderItemMapper {
         );
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             OrderItem orderItem,
             OrderItemDTO dto) {
 

@@ -2,7 +2,6 @@ package at.htl.workloads.employee;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -26,19 +25,16 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
     }
 
     @Override
-    @Transactional
     public void add(Employee employee) {
         entityManager.persist(employee);
     }
 
     @Override
-    @Transactional
     public Employee update(Employee employee) {
         return entityManager.merge(employee);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         Employee employee = entityManager.find(Employee.class, id);
         if (employee != null){

@@ -3,6 +3,7 @@ package at.htl.workloads.area;
 import java.util.List;
 
 public interface AreaRepository {
+
     List<Area> findAll();
 
     Area findById(Long id);

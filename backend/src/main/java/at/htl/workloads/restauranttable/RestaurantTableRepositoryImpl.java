@@ -2,7 +2,6 @@ package at.htl.workloads.restauranttable;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -25,19 +24,16 @@ public class RestaurantTableRepositoryImpl implements RestaurantTableRepository{
     }
 
     @Override
-    @Transactional
     public void add(RestaurantTable restaurantTable) {
         entityManager.persist(restaurantTable);
     }
 
     @Override
-    @Transactional
     public RestaurantTable update(RestaurantTable restaurantTable) {
         return entityManager.merge(restaurantTable);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         RestaurantTable restaurantTable = entityManager.find(RestaurantTable.class, id);
         if (restaurantTable != null){

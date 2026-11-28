@@ -1,9 +1,7 @@
 package at.htl.workloads.menuitem;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.persistence.Entity;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -27,19 +25,16 @@ public class MenuItemRepositoryImpl implements MenuItemRepository{
     }
 
     @Override
-    @Transactional
     public void add(MenuItem menuItem) {
         entityManager.persist(menuItem);
     }
 
     @Override
-    @Transactional
     public MenuItem update(MenuItem menuItem) {
         return entityManager.merge(menuItem);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         MenuItem menuItem = entityManager.find(MenuItem.class, id);
         if (menuItem != null){

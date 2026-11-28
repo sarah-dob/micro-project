@@ -26,19 +26,16 @@ public class PersonRepositoryImpl implements PersonRepository{
     }
 
     @Override
-    @Transactional
     public void add(Person person) {
         entityManager.persist(person);
     }
 
     @Override
-    @Transactional
     public Person update(Person person) {
         return entityManager.merge(person);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         Person person = entityManager.find(Person.class, id);
         if (person != null){

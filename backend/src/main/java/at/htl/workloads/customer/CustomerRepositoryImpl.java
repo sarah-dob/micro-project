@@ -2,7 +2,6 @@ package at.htl.workloads.customer;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -25,19 +24,16 @@ public class CustomerRepositoryImpl implements CustomerRepository{
     }
 
     @Override
-    @Transactional
     public void add(Customer customer) {
         entityManager.persist(customer);
     }
 
     @Override
-    @Transactional
     public Customer update(Customer customer) {
         return entityManager.merge(customer);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         Customer customer = entityManager.find(Customer.class, id);
         if (customer != null){

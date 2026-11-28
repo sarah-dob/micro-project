@@ -1,9 +1,11 @@
 package at.htl.workloads.menucategory;
 
 import at.htl.model.menucategory.MenuCategoryDTO;
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
 public class MenuCategoryMapper {
-    public static MenuCategoryDTO toDto(MenuCategory category) {
+    public MenuCategoryDTO toDto(MenuCategory category) {
         if (category == null) return null;
 
         return new MenuCategoryDTO(
@@ -12,7 +14,7 @@ public class MenuCategoryMapper {
         );
     }
 
-    public static MenuCategory toEntity(MenuCategoryDTO dto) {
+    public MenuCategory toEntity(MenuCategoryDTO dto) {
         if (dto == null) return null;
 
         MenuCategory category = new MenuCategory();
@@ -22,7 +24,7 @@ public class MenuCategoryMapper {
         return category;
     }
 
-    public static void updateEntity(
+    public void updateEntity(
             MenuCategory category,
             MenuCategoryDTO dto) {
 

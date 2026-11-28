@@ -2,7 +2,6 @@ package at.htl.workloads.area;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -25,19 +24,16 @@ public class AreaRepositoryImpl implements AreaRepository{
     }
 
     @Override
-    @Transactional
     public void add(Area area) {
         entityManager.persist(area);
     }
 
     @Override
-    @Transactional
     public Area update(Area area) {
         return entityManager.merge(area);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         Area area = entityManager.find(Area.class, id);
         if (area != null){

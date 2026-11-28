@@ -1,12 +1,12 @@
 package at.htl.workloads.orderitem;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
-@Transactional
+@ApplicationScoped
 public class OrderItemRepositoryImpl implements OrderItemRepository{
 
     @Inject
@@ -24,19 +24,16 @@ public class OrderItemRepositoryImpl implements OrderItemRepository{
     }
 
     @Override
-    @Transactional
     public void add(OrderItem orderItem) {
         entityManager.persist(orderItem);
     }
 
     @Override
-    @Transactional
     public OrderItem update(OrderItem orderItem) {
         return entityManager.merge(orderItem);
     }
 
     @Override
-    @Transactional
     public void deleteById(OrderItemId id) {
         OrderItem orderItem = entityManager.find(OrderItem.class, id);
         if (orderItem != null){

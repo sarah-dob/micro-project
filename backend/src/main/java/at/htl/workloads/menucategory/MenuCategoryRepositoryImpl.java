@@ -25,19 +25,16 @@ public class MenuCategoryRepositoryImpl implements MenuCategoryRepository{
     }
 
     @Override
-    @Transactional
     public void add(MenuCategory menuCategory) {
         entityManager.persist(menuCategory);
     }
 
     @Override
-    @Transactional
     public MenuCategory update(MenuCategory menuCategory) {
         return entityManager.merge(menuCategory);
     }
 
     @Override
-    @Transactional
     public void deleteById(Long id) {
         MenuCategory menuCategory = entityManager.find(MenuCategory.class, id);
         if (menuCategory != null){
