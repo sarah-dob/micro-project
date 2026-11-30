@@ -5,12 +5,14 @@ import at.htl.model.menuitem.MenuItemRequest;
 import at.htl.workloads.menucategory.MenuCategory;
 import at.htl.workloads.menucategory.MenuCategoryRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class MenuItemServiceImpl implements MenuItemService{
 
     private final MenuItemRepositoryImpl menuItemRepository;

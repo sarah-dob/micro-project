@@ -9,6 +9,7 @@ import at.htl.workloads.employee.EmployeeRepositoryImpl;
 import at.htl.workloads.restauranttable.RestaurantTable;
 import at.htl.workloads.restauranttable.RestaurantTableRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -16,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class RestaurantOrderServiceImpl implements RestaurantOrderService{
 
     private final RestaurantOrderRepositoryImpl restaurantOrderRepository;

@@ -6,11 +6,13 @@ import at.htl.workloads.area.Area;
 import at.htl.workloads.area.AreaRepository;
 import at.htl.workloads.area.AreaRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class RestaurantTableServiceImpl implements RestaurantTableService{
 
     private final RestaurantTableRepositoryImpl restaurantTableRepository;

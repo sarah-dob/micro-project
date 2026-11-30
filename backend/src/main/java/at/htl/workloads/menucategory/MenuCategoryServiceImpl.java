@@ -3,11 +3,13 @@ package at.htl.workloads.menucategory;
 import at.htl.model.menucategory.MenuCategoryDTO;
 import at.htl.model.menucategory.MenuCategoryRequest;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class MenuCategoryServiceImpl implements MenuCategoryService{
 
     private final MenuCategoryRepositoryImpl menuCategoryRepository;

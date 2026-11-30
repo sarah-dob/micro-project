@@ -3,26 +3,29 @@ package at.htl.workloads.customer;
 import at.htl.model.customer.CustomerDTO;
 import at.htl.model.customer.CustomerRequest;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
-public class CustomerServiceImpl implements CustomerService{
+@Transactional
+public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepositoryImpl customerRepository;
     private final CustomerMapper customerMapper;
 
     @Inject
-    public CustomerServiceImpl(CustomerRepositoryImpl customerRepository, CustomerMapper customerMapper){
+    public CustomerServiceImpl(CustomerRepositoryImpl customerRepository, CustomerMapper customerMapper) {
         this.customerRepository = customerRepository;
         this.customerMapper = customerMapper;
     }
 
-
     @Override
     public CustomerDTO createCustomer(CustomerRequest request) {
-        return null;
+        Customer customer = new Customer();
+        customerRepository.add(customer);
+        return customerMapper.toDto(customer);
     }
 
     @Override
@@ -32,16 +35,20 @@ public class CustomerServiceImpl implements CustomerService{
 
     @Override
     public CustomerDTO getCustomer(Long id) {
-        return null;
+        Customer customer = customerRepository.findById(id);
+        return customer == null ? null : customerMapper.toDto(customer);
     }
 
     @Override
     public CustomerDTO updateCustomer(Long id, CustomerRequest request) {
-        return null;
+        Customer customer = customerRepository.findById(id);
+        if (customer == null) return null;
+        customerRepository.update(customer);
+        return customerMapper.toDto(customer);
     }
 
     @Override
     public void deleteCustomer(Long id) {
-
+        customerRepository.deleteById(id);
     }
 }
