@@ -3,7 +3,8 @@ package at.htl.workloads.reservation;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject
+;
 import java.time.LocalDateTime;
 import java.util.List;
 

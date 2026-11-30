@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f4f1ea; --surface: #fff; --ink: #1b2420; --muted: #5b6660; --line: #e6e1d6;
+  --accent: #1f5c4a; --accent-dark: #174a3b; --danger: #b5472f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+h2 { margin: 0 0 16px; font-size: 18px; }
+.muted { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.pad { padding: 16px 0; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.card { background: var(--surface); border-radius: 16px; padding: 22px; box-shadow: 0 1px 2px rgba(20, 32, 28, 0.08); }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 12px 20px; font: 600 15px inherit; font-family: inherit; cursor: pointer; }
+.btn:hover { background: var(--accent-dark); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid #cfc9ba; }
+.btn.ghost:hover { background: #f4f1ea; }
+.btn.sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+.btn.danger { background: transparent; color: var(--danger); border: 1px solid #e3b8ad; }
+.btn.danger:hover { background: #fcf1ee; }
+.input { width: 100%; border: 1px solid #cfc9ba; border-radius: 10px; padding: 11px 12px; font: 15px inherit; font-family: inherit; background: #fff; color: var(--ink); }
+.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.search { max-width: 320px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 600; padding: 0 12px 12px 0; white-space: nowrap; }
+td { padding: 13px 12px 13px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+td.actions { text-align: right; white-space: nowrap; display: flex; gap: 8px; justify-content: flex-end; }
+.pill { display: inline-block; border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.pill.ok { background: #d8eee3; color: #14503a; }
+.pill.warn { background: #fbe9c6; color: #7a4b00; }
+.pill.bad { background: #fadcd5; color: #8a2f1b; }
+.pill.info { background: #dce8f5; color: #1d4a78; }
+.pill.neutral { background: #ebe7dc; color: #3d4741; }
+.alert { background: #fcf1ee; color: #8a2f1b; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+.overlay { position: fixed; inset: 0; background: rgba(20, 32, 28, 0.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.dialog { background: #fff; border-radius: 18px; padding: 26px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.dialog label { display: block; font-size: 13px; font-weight: 600; color: #4a554f; margin-bottom: 6px; }
+.dialog .check { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.dialog .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.kpi .label { color: var(--muted); font-size: 14px; }
+.kpi .value { font-size: 34px; font-weight: 700; margin-top: 6px; letter-spacing: -1px; }
+.kpi .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.grid2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+@media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+.tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.tbl { border: 2px solid var(--accent); background: #f1f8f4; border-radius: 14px; padding: 16px; }
+.tbl.busy { border-color: var(--danger); background: #fcf1ee; }
+.tbl .name { font-weight: 700; font-size: 18px; }
+.tbl .meta { color: #4a554f; font-size: 14px; margin-top: 4px; }
+.tbl .state { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.tbl.busy .state { color: var(--danger); }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); gap: 12px; }
+.row .t { font-weight: 600; }

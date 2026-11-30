@@ -5,7 +5,8 @@ import at.htl.model.area.AreaRequest;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject
+;
 import java.util.List;
 
 @ApplicationScoped

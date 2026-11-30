@@ -7,7 +7,8 @@ import at.htl.workloads.menucategory.MenuCategoryRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject
+;
 import java.math.BigDecimal;
 import java.util.List;
 

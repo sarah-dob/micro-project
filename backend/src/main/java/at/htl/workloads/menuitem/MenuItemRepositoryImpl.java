@@ -3,7 +3,8 @@ package at.htl.workloads.menuitem;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject
+;
 import java.math.BigDecimal;
 import java.util.List;
 
