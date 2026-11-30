@@ -3,12 +3,14 @@ package at.htl.workloads.employee;
 import at.htl.model.employee.EmployeeDTO;
 import at.htl.model.employee.EmployeeRequest;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class EmployeeServiceImpl implements EmployeeService{
 
     private final EmployeeRepositoryImpl employeeRepository;
@@ -64,7 +66,7 @@ public class EmployeeServiceImpl implements EmployeeService{
         employee.setHourlyWage(request.hourlyWage());
         employee.setRole(request.role());
 
-        employeeRepository.add(employee);
+        employeeRepository.update(employee);
         return employeeMapper.toDto(employee);
     }
 

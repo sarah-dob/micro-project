@@ -3,11 +3,13 @@ package at.htl.workloads.area;
 import at.htl.model.area.AreaDTO;
 import at.htl.model.area.AreaRequest;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class AreaServiceImpl implements AreaService{
 
     private final AreaRepositoryImpl areaRepository;

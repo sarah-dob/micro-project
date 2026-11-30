@@ -58,7 +58,7 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
 
     @Override
     public List<Employee> findByHourlyWageGreaterThan(BigDecimal wage) {
-        return entityManager.createQuery("select e from Employee e where e.hourlyWage = :wage", Employee.class)
+        return entityManager.createQuery("select e from Employee e where e.hourlyWage > :wage", Employee.class)
                 .setParameter("wage", wage)
                 .getResultList();
     }

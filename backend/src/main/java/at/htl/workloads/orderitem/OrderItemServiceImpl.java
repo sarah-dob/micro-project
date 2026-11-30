@@ -7,11 +7,13 @@ import at.htl.workloads.menuitem.MenuItemRepositoryImpl;
 import at.htl.workloads.order.RestaurantOrder;
 import at.htl.workloads.order.RestaurantOrderRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class OrderItemServiceImpl implements OrderItemService{
 
     private final OrderItemRepositoryImpl orderItemRepository;

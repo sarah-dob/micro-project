@@ -7,12 +7,14 @@ import at.htl.workloads.customer.CustomerRepositoryImpl;
 import at.htl.workloads.restauranttable.RestaurantTable;
 import at.htl.workloads.restauranttable.RestaurantTableRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @ApplicationScoped
+@Transactional
 public class ReservationServiceImpl implements ReservationService{
 
     private final ReservationRepositoryImpl reservationRepository;
