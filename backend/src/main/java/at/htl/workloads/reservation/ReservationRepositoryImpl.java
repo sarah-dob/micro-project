@@ -3,8 +3,7 @@ package at.htl.workloads.reservation;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -32,7 +31,9 @@ public class ReservationRepositoryImpl implements ReservationRepository{
 
     @Override
     public Reservation update(Reservation reservation) {
-        return entityManager.merge(reservation);
+        var merged = entityManager.merge(reservation);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -40,6 +41,7 @@ public class ReservationRepositoryImpl implements ReservationRepository{
         Reservation reservation = entityManager.find(Reservation.class, id);
         if (reservation != null){
             entityManager.remove(reservation);
+            entityManager.flush();
         }
     }
 

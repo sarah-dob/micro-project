@@ -1,11 +1,15 @@
 package at.htl.model.menuitem;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
 import java.math.BigDecimal;
 
 public record MenuItemRequest(
-        String name,
-        BigDecimal price,
+        @NotBlank String name,
+        @NotNull @PositiveOrZero BigDecimal price,
         Boolean available,
-        Long categoryId
+        @NotNull Long categoryId
 ) {
 }

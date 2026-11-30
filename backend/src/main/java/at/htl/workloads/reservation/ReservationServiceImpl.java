@@ -9,8 +9,7 @@ import at.htl.workloads.restauranttable.RestaurantTableRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -38,8 +37,9 @@ public class ReservationServiceImpl implements ReservationService{
         RestaurantTable table = restaurantTableRepository.findById(request.tableId());
 
         if (customer == null || table == null) {
-            throw new IllegalArgumentException("Customer or table not found");
+            throw new IllegalArgumentException("Kunde oder Tisch nicht gefunden");
         }
+        validate(request, table, null);
 
         Reservation reservation = new Reservation();
         reservation.setReservedFrom(request.reservedFrom());
@@ -74,8 +74,9 @@ public class ReservationServiceImpl implements ReservationService{
         RestaurantTable table = restaurantTableRepository.findById(request.tableId());
 
         if (customer == null || table == null) {
-            throw new IllegalArgumentException("Customer or table not found");
+            throw new IllegalArgumentException("Kunde oder Tisch nicht gefunden");
         }
+        validate(request, table, id);
 
         reservation.setReservedFrom(request.reservedFrom());
         reservation.setReservedTo(request.reservedTo());
@@ -122,5 +123,30 @@ public class ReservationServiceImpl implements ReservationService{
     public List<ReservationDTO> getOverlappingReservations(Long tableId, LocalDateTime from, LocalDateTime to) {
         return reservationRepository.findOverlappingReservations(tableId, from, to)
                 .stream().map(reservationMapper::toDto).toList();
+    }
+
+    /**
+     * Checks the time window, the table size and double bookings.
+     * Only confirmed reservations block a table; ownId is skipped so an update does not clash with itself.
+     */
+    private void validate(ReservationRequest request, RestaurantTable table, Long ownId) {
+        if (!request.reservedTo().isAfter(request.reservedFrom())) {
+            throw new IllegalArgumentException("Das Ende muss nach dem Beginn liegen");
+        }
+        if (request.partySize() > table.getSeats()) {
+            throw new IllegalArgumentException(
+                    "Tisch " + table.getTableNumber() + " hat nur " + table.getSeats() + " Plätze");
+        }
+        if (request.status() != ReservationStatus.CONFIRMED) {
+            return;
+        }
+        boolean clash = reservationRepository
+                .findOverlappingReservations(table.getId(), request.reservedFrom(), request.reservedTo())
+                .stream()
+                .anyMatch(r -> !r.getId().equals(ownId));
+        if (clash) {
+            throw new IllegalArgumentException(
+                    "Tisch " + table.getTableNumber() + " ist in diesem Zeitraum schon reserviert");
+        }
     }
 }

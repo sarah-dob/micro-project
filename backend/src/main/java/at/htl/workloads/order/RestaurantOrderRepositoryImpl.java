@@ -3,8 +3,7 @@ package at.htl.workloads.order;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -33,7 +32,9 @@ public class RestaurantOrderRepositoryImpl implements RestaurantOrderRepository{
 
     @Override
     public RestaurantOrder update(RestaurantOrder restaurantOrder) {
-        return entityManager.merge(restaurantOrder);
+        var merged = entityManager.merge(restaurantOrder);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -41,6 +42,7 @@ public class RestaurantOrderRepositoryImpl implements RestaurantOrderRepository{
         RestaurantOrder restaurantOrder = entityManager.find(RestaurantOrder.class, id);
         if (restaurantOrder != null){
             entityManager.remove(restaurantOrder);
+            entityManager.flush();
         }
     }
 

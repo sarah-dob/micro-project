@@ -5,6 +5,8 @@ import at.htl.model.area.AreaRequest;
 import at.htl.workloads.area.AreaService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -33,14 +35,14 @@ public class AreaResource {
 
     @POST
     @Transactional
-    public Response create(AreaRequest request) {
+    public Response create(@Valid @NotNull AreaRequest request) {
         return Response.status(Response.Status.CREATED).entity(areaService.createArea(request)).build();
     }
 
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, AreaRequest request) {
+    public Response update(@PathParam("id") Long id, @Valid @NotNull AreaRequest request) {
         AreaDTO dto = areaService.updateArea(id, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

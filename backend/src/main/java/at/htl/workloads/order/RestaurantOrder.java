@@ -4,6 +4,7 @@ import at.htl.workloads.customer.Customer;
 import at.htl.workloads.employee.Employee;
 import at.htl.workloads.orderitem.OrderItem;
 import at.htl.workloads.restauranttable.RestaurantTable;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -47,7 +48,8 @@ public class RestaurantOrder {
     @JoinColumn(name = "customer_id", nullable = true)
     private Customer customer;
 
-    @OneToMany(mappedBy = "order")
+    // Deleting an order also deletes its line items.
+    @OneToMany(mappedBy = "order", cascade = CascadeType.REMOVE)
     private List<OrderItem> items = new ArrayList<>();
 
     public RestaurantOrder() {

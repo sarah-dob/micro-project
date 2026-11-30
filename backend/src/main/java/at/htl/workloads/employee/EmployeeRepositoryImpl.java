@@ -31,7 +31,9 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
 
     @Override
     public Employee update(Employee employee) {
-        return entityManager.merge(employee);
+        var merged = entityManager.merge(employee);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -39,6 +41,7 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
         Employee employee = entityManager.find(Employee.class, id);
         if (employee != null){
             entityManager.remove(employee);
+            entityManager.flush();
         }
     }
 

@@ -7,8 +7,7 @@ import at.htl.workloads.menucategory.MenuCategoryRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -33,13 +32,13 @@ public class MenuItemServiceImpl implements MenuItemService{
         MenuCategory category = menuCategoryRepository.findById(request.categoryId());
 
         if (category == null) {
-            throw new IllegalArgumentException("Menu category not found");
+            throw new IllegalArgumentException("Kategorie nicht gefunden");
         }
 
         MenuItem menuItem = new MenuItem();
         menuItem.setName(request.name());
         menuItem.setPrice(request.price());
-        menuItem.setAvailable(request.available());
+        menuItem.setAvailable(request.available() == null || request.available());
         menuItem.setCategory(category);
 
         menuItemRepository.add(menuItem);
@@ -65,12 +64,12 @@ public class MenuItemServiceImpl implements MenuItemService{
 
         MenuCategory category = menuCategoryRepository.findById(request.categoryId());
         if (category == null) {
-            throw new IllegalArgumentException("Menu category not found");
+            throw new IllegalArgumentException("Kategorie nicht gefunden");
         }
 
         menuItem.setName(request.name());
         menuItem.setPrice(request.price());
-        menuItem.setAvailable(request.available());
+        menuItem.setAvailable(request.available() == null || request.available());
         menuItem.setCategory(category);
 
         menuItemRepository.update(menuItem);

@@ -3,6 +3,8 @@ export interface Opt { value: string; label: string }
 export interface Field {
   key: string; label: string; type: FieldType;
   required?: boolean; options?: Opt[]; ref?: string; step?: string; lockOnEdit?: boolean;
+  /** Take the full width of the form instead of half. */
+  full?: boolean;
 }
 export interface Col {
   key: string; label: string;
@@ -14,10 +16,15 @@ export interface Entity {
   rowKey: (r: any) => string;
   fields: Field[]; cols: Col[];
   defaults?: () => Record<string, any>;
+  /** Fill in related form values when a field changes (e.g. the price of a dish). */
+  onChange?: (key: string, value: any, refs: Record<string, any[]>) => Record<string, any> | undefined;
 }
 
 export const eur = (v: number | null | undefined) =>
   new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR' }).format(v ?? 0);
+
+/** Reads "2026-11-30" as a local date. new Date("2026-11-30") would be UTC and can show the day before. */
+export const localDate = (v: string) => new Date(v.length === 10 ? v + 'T00:00:00' : v);
 
 export const nowLocal = () => {
   const d = new Date();
@@ -91,7 +98,7 @@ export const ENTITIES: Record<string, Entity> = {
     fields: [
       { key: 'tableId', label: 'Tisch', type: 'ref', ref: 'tables', required: true },
       { key: 'waiterId', label: 'Kellner', type: 'ref', ref: 'employees', required: true },
-      { key: 'customerId', label: 'Kunde (optional)', type: 'ref', ref: 'customers' },
+      { key: 'customerId', label: 'Kunde (optional)', type: 'ref', ref: 'customers', full: true },
       { key: 'createdAt', label: 'Zeitpunkt', type: 'datetime', required: true },
       { key: 'status', label: 'Status', type: 'select', options: opts(['OPEN', 'SERVED', 'PAID', 'CANCELLED']), required: true },
     ],
@@ -113,7 +120,7 @@ export const ENTITIES: Record<string, Entity> = {
       { key: 'menuItemId', label: 'Gericht', type: 'ref', ref: 'menu-items', required: true, lockOnEdit: true },
       { key: 'quantity', label: 'Menge', type: 'number', required: true },
       { key: 'unitPrice', label: 'Einzelpreis (€)', type: 'number', step: '0.01', required: true },
-      { key: 'note', label: 'Notiz', type: 'text' },
+      { key: 'note', label: 'Notiz', type: 'text', full: true },
     ],
     cols: [
       { key: 'orderId', label: 'Bestellung', kind: 'ref', ref: 'orders' },
@@ -123,12 +130,18 @@ export const ENTITIES: Record<string, Entity> = {
       { key: 'note', label: 'Notiz' },
     ],
     defaults: () => ({ quantity: 1 }),
+    // Picking a dish fills in its current menu price.
+    onChange: (key, value, refs) => {
+      if (key !== 'menuItemId') return undefined;
+      const dish = (refs['menu-items'] ?? []).find((m) => m.id === value);
+      return dish ? { unitPrice: dish.price } : undefined;
+    },
   },
   'menu-items': {
     endpoint: 'menu-items', title: 'Speisekarte', subtitle: 'Gerichte und Getränke', singular: 'Gericht',
     rowKey: byId,
     fields: [
-      { key: 'name', label: 'Name', type: 'text', required: true },
+      { key: 'name', label: 'Name', type: 'text', required: true, full: true },
       { key: 'price', label: 'Preis (€)', type: 'number', step: '0.01', required: true },
       { key: 'categoryId', label: 'Kategorie', type: 'ref', ref: 'menu-categories', required: true },
       { key: 'available', label: 'Verfügbar', type: 'checkbox' },
@@ -144,7 +157,7 @@ export const ENTITIES: Record<string, Entity> = {
   'menu-categories': {
     endpoint: 'menu-categories', title: 'Kategorien', subtitle: 'Gruppen der Speisekarte', singular: 'Kategorie',
     rowKey: byId,
-    fields: [{ key: 'name', label: 'Name', type: 'text', required: true }],
+    fields: [{ key: 'name', label: 'Name', type: 'text', required: true, full: true }],
     cols: [{ key: 'name', label: 'Name' }],
   },
   tables: {
@@ -165,7 +178,7 @@ export const ENTITIES: Record<string, Entity> = {
     endpoint: 'areas', title: 'Bereiche', subtitle: 'Gastraum, Terrasse und weitere', singular: 'Bereich',
     rowKey: byId,
     fields: [
-      { key: 'name', label: 'Name', type: 'text', required: true },
+      { key: 'name', label: 'Name', type: 'text', required: true, full: true },
       { key: 'smokingAllowed', label: 'Rauchen erlaubt', type: 'checkbox' },
     ],
     cols: [{ key: 'name', label: 'Name' }, { key: 'smokingAllowed', label: 'Rauchen erlaubt', kind: 'bool' }],

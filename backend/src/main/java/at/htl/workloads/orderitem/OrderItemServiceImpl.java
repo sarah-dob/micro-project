@@ -9,8 +9,7 @@ import at.htl.workloads.order.RestaurantOrderRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -38,7 +37,7 @@ public class OrderItemServiceImpl implements OrderItemService{
         MenuItem menuItem = menuItemRepository.findById(request.menuItemId());
 
         if (order == null || menuItem == null) {
-            throw new IllegalArgumentException("Order or menu item not found");
+            throw new IllegalArgumentException("Bestellung oder Gericht nicht gefunden");
         }
 
         OrderItemId id = new OrderItemId();

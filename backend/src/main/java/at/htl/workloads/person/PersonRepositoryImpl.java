@@ -3,8 +3,7 @@ package at.htl.workloads.person;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -32,7 +31,9 @@ public class PersonRepositoryImpl implements PersonRepository{
 
     @Override
     public Person update(Person person) {
-        return entityManager.merge(person);
+        var merged = entityManager.merge(person);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -40,6 +41,7 @@ public class PersonRepositoryImpl implements PersonRepository{
         Person person = entityManager.find(Person.class, id);
         if (person != null){
             entityManager.remove(person);
+            entityManager.flush();
         }
     }
 

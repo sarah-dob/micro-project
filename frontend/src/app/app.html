@@ -1,14 +1,23 @@
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand">Restaurant<br /><span>Management</span></div>
+    <a class="brand" routerLink="/dashboard">Restaurant <br /><span>Management</span></a>
     @for (g of groups; track g.title) {
-      <nav>
-        <div class="group">{{ g.title }}</div>
+      <nav [attr.aria-label]="g.title">
+        <p class="group">{{ g.title }}</p>
         @for (i of g.items; track i.path) {
-          <a [routerLink]="'/' + i.path" routerLinkActive="active">{{ i.label }}</a>
+          <a [routerLink]="'/' + i.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <app-icon [name]="i.icon" />
+            <span>{{ i.label }}</span>
+          </a>
         }
       </nav>
     }
   </aside>
   <main class="main"><router-outlet /></main>
+</div>
+
+<div class="toasts" aria-live="polite">
+  @for (t of toasts.items(); track t.id) {
+    <div class="toast" role="status"><app-icon name="check" /><span>{{ t.text }}</span></div>
+  }
 </div>

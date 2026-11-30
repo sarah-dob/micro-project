@@ -3,8 +3,7 @@ package at.htl.workloads.orderitem;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -31,7 +30,9 @@ public class OrderItemRepositoryImpl implements OrderItemRepository{
 
     @Override
     public OrderItem update(OrderItem orderItem) {
-        return entityManager.merge(orderItem);
+        var merged = entityManager.merge(orderItem);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -39,6 +40,7 @@ public class OrderItemRepositoryImpl implements OrderItemRepository{
         OrderItem orderItem = entityManager.find(OrderItem.class, id);
         if (orderItem != null){
             entityManager.remove(orderItem);
+            entityManager.flush();
         }
     }
 

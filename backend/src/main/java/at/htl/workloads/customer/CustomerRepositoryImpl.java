@@ -3,8 +3,7 @@ package at.htl.workloads.customer;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -31,7 +30,9 @@ public class CustomerRepositoryImpl implements CustomerRepository{
 
     @Override
     public Customer update(Customer customer) {
-        return entityManager.merge(customer);
+        var merged = entityManager.merge(customer);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -39,6 +40,7 @@ public class CustomerRepositoryImpl implements CustomerRepository{
         Customer customer = entityManager.find(Customer.class, id);
         if (customer != null){
             entityManager.remove(customer);
+            entityManager.flush();
         }
     }
 

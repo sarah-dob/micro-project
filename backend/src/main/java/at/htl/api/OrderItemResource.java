@@ -5,6 +5,8 @@ import at.htl.model.orderitem.OrderItemRequest;
 import at.htl.workloads.orderitem.OrderItemService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -36,7 +38,7 @@ public class OrderItemResource {
 
     @POST
     @Transactional
-    public Response create(OrderItemRequest request) {
+    public Response create(@Valid @NotNull OrderItemRequest request) {
         return Response.status(Response.Status.CREATED).entity(orderItemService.createOrderItem(request)).build();
     }
 
@@ -44,7 +46,7 @@ public class OrderItemResource {
     @Path("/{orderId}/{menuItemId}")
     @Transactional
     public Response update(@PathParam("orderId") Long orderId, @PathParam("menuItemId") Long menuItemId,
-                           OrderItemRequest request) {
+                           @Valid @NotNull OrderItemRequest request) {
         OrderItemDTO dto = orderItemService.updateOrderItem(orderId, menuItemId, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

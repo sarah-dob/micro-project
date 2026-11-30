@@ -6,6 +6,8 @@ import at.htl.workloads.employee.EmployeeRole;
 import at.htl.workloads.employee.EmployeeService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -40,14 +42,14 @@ public class EmployeeResource {
 
     @POST
     @Transactional
-    public Response create(EmployeeRequest request) {
+    public Response create(@Valid @NotNull EmployeeRequest request) {
         return Response.status(Response.Status.CREATED).entity(employeeService.createEmployee(request)).build();
     }
 
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, EmployeeRequest request) {
+    public Response update(@PathParam("id") Long id, @Valid @NotNull EmployeeRequest request) {
         EmployeeDTO dto = employeeService.updateEmployee(id, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

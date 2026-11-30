@@ -2,10 +2,8 @@ package at.htl.workloads.menucategory;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -32,7 +30,9 @@ public class MenuCategoryRepositoryImpl implements MenuCategoryRepository{
 
     @Override
     public MenuCategory update(MenuCategory menuCategory) {
-        return entityManager.merge(menuCategory);
+        var merged = entityManager.merge(menuCategory);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -40,6 +40,7 @@ public class MenuCategoryRepositoryImpl implements MenuCategoryRepository{
         MenuCategory menuCategory = entityManager.find(MenuCategory.class, id);
         if (menuCategory != null){
             entityManager.remove(menuCategory);
+            entityManager.flush();
         }
     }
 
@@ -56,10 +57,11 @@ public class MenuCategoryRepositoryImpl implements MenuCategoryRepository{
     @Override
     public List<Object[]> findMenuItemCountByCategory() {
         return entityManager.createQuery(
-                "select c, COUNT(m) " +
+                "select c.id, c.name, COUNT(m) " +
                 "from MenuCategory c " +
                 "left join c.menuItems m " +
-                "group by c", Object[].class)
+                "group by c.id, c.name " +
+                "order by c.name", Object[].class)
                 .getResultList();
     }
 }

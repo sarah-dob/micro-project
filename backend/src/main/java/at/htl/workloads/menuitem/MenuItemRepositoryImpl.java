@@ -3,8 +3,7 @@ package at.htl.workloads.menuitem;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import jakarta.inject.Inject
-;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -32,7 +31,9 @@ public class MenuItemRepositoryImpl implements MenuItemRepository{
 
     @Override
     public MenuItem update(MenuItem menuItem) {
-        return entityManager.merge(menuItem);
+        var merged = entityManager.merge(menuItem);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -40,6 +41,7 @@ public class MenuItemRepositoryImpl implements MenuItemRepository{
         MenuItem menuItem = entityManager.find(MenuItem.class, id);
         if (menuItem != null){
             entityManager.remove(menuItem);
+            entityManager.flush();
         }
     }
 
@@ -70,12 +72,13 @@ public class MenuItemRepositoryImpl implements MenuItemRepository{
     @Override
     public List<Object[]> findPopularItems(Integer minimumQuantity) {
         return entityManager
-                .createQuery("select m, SUM(oi.quantity) " +
+                .createQuery("select m.id, m.name, SUM(oi.quantity) " +
                                 "from MenuItem m join m.orderItems oi " +
-                                "group by m " +
+                                "group by m.id, m.name " +
                                 "having SUM(oi.quantity) >= :minimumQuantity " +
-                                "order by SUM(oi.quantity) desc ", Object[].class)
-                .setParameter("minimumQuantity", minimumQuantity)
+                                "order by SUM(oi.quantity) desc", Object[].class)
+                // SUM(...) is a Long, so the parameter must be a Long too
+                .setParameter("minimumQuantity", minimumQuantity.longValue())
                 .getResultList();
     }
 }
