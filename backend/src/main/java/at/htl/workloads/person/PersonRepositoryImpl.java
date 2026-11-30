@@ -2,7 +2,6 @@ package at.htl.workloads.person;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
 import javax.inject.Inject;
 import java.util.List;
