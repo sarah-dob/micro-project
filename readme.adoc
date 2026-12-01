@@ -1,13 +1,126 @@
 = Restaurant Management
 Name 1; Name 2; Name 3; Name 4
 :toc:
+:toc-title: Inhaltsverzeichnis
 :icons: font
+:source-highlighter: highlight.js
 
 == Projektbeschreibung
 
-Backend mit REST-API für die Verwaltung eines Restaurants: Gäste reservieren Tische, das Servicepersonal nimmt Bestellungen auf und kassiert, die Restaurantleitung wertet Umsätze aus.
-Umgesetzt mit JPA (Hibernate), Repository Pattern und einem use-case-orientierten Client.
+Webanwendung zur Verwaltung eines Restaurants: Gäste reservieren Tische, das Servicepersonal nimmt Bestellungen auf und kassiert, die Restaurantleitung wertet Umsätze aus.
+
+Das Backend stellt eine REST-API bereit und ist mit JPA (Hibernate) und dem Repository Pattern umgesetzt. Das Frontend ist eine Angular-Anwendung, die die API Use-Case-orientiert nutzt (Reservieren, Bestellen, Auswerten).
 
 == ERD
 
-image::ERD/erd.png[ERD des Restaurant Managements, 100%]
+image::ERD/erd.png[ERD des Restaurant Managements, width=100%]
+
+== Technologie-Stack und Voraussetzungen
+
+=== Backend
+
+* Quarkus 3.40
+* Java 25
+* Hibernate ORM (JPA)
+* PostgreSQL
+* SmallRye OpenAPI
+* Jakarta REST + Jackson
+
+=== Frontend
+
+* Angular 22.3
+* TypeScript
+* npm
+
+=== Voraussetzungen
+
+* JDK 25 (oder neuer)
+* Maven (alternativ das mitgelieferte `./mvnw`)
+* Node.js mit npm
+* Eine laufende PostgreSQL-Datenbank
+
+== Datenbank einrichten
+
+Die Verbindung wird im Backend in `src/main/resources/application.properties` konfiguriert:
+
+[source,properties]
+----
+quarkus.datasource.username=postgres
+quarkus.datasource.password=postgres
+quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5432/postgres
+----
+
+Eine lokale Datenbank lässt sich z. B. mit Docker starten:
+
+[source,bash]
+----
+docker run --name restaurant-db \
+  -e POSTGRES_DB=postgres \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -p 5432:5432 -d postgres
+----
+
+
+== Projekt starten
+
+. *Backend* (im Verzeichnis `backend`):
++
+[source,bash]
+----
+cd backend
+./mvnw quarkus:dev
+----
++
+Das Backend läuft unter `http://localhost:8080`. Die Swagger-UI ist im Dev-Modus unter `http://localhost:8080/q/swagger-ui` erreichbar.
+
+. *Frontend* (im Verzeichnis `frontend`):
++
+[source,bash]
+----
+cd frontend
+npm install
+npm start
+----
++
+Die Anwendung läuft unter `http://localhost:4200` und verbindet sich mit dem Backend auf Port 8080.
+
+== Tests
+
+[source,bash]
+----
+cd backend
+./mvnw test
+----
+
+== Komplexe Abfragen im Backend
+
+Die REST-Resources unterstützen neben einfachen Auflistungen auch gefilterte Abfragen und Auswertungen:
+
+* *Reservierungen* – Prüfung auf Überschneidungen für einen Tisch innerhalb eines Zeitraums (`tableId`, `from`, `to`)
+* *Bestellungen* – Umsatzauswertung pro Kellner, filterbar nach Zeitraum und Mindestumsatz (`from`, `to`, `minRevenue`)
+* *Speisekarte* – Ermittlung der beliebtesten Gerichte anhand der Bestellmenge (`minQuantity`)
+
+Weitere Resources lassen sich über Query-Parameter filtern, beispielsweise nach Kunden-ID, Status, Kategorie, Verfügbarkeit oder Bereich.
+
+Beispiel:
+
+[source,http]
+----
+GET /api/orders/revenue?from=2026-01-01&to=2026-01-31&minRevenue=500
+----
+
+
+== Team
+
+[cols="1,2"]
+|===
+| Name 1
+| Sarah Dobersberger
+
+| Name 2
+| Petra Simunovic
+
+| Name 3
+| Sarah Joshika Nelson
+|===
