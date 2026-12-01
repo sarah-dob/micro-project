@@ -1,5 +1,5 @@
 = Restaurant Management
-<Name 1>, <Name 2>, <Name 3>, <Name 4>
+Name 1; Name 2; Name 3; Name 4
 :toc:
 :icons: font
 
@@ -10,47 +10,64 @@ Umgesetzt mit JPA (Hibernate), Repository Pattern und einem use-case-orientierte
 
 == ERD
 
-[plantuml]
+[plantuml, erd, svg]
 ----
 @startuml
-skinparam linetype ortho
+' --- Darstellung ---
 hide empty members
+hide circle
+skinparam dpi 160
+skinparam shadowing false
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam roundcorner 8
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 13
+skinparam ArrowColor #555555
+skinparam ArrowFontSize 12
+skinparam entity {
+  BorderColor #444444
+  FontStyle bold
+}
 
-entity person {
+legend right
+  | Farbe | Bereich |
+  |<#E3F0FF>   | Personen |
+  |<#E6F6E6>   | Raum und Reservierung |
+  |<#FFF1D6>   | Bestellungen |
+  |<#F3E6FA>   | Speisekarte |
+endlegend
+
+entity person #E3F0FF {
   * id : bigint <<PK>>
   {field} * first_name : varchar(255)
   {field} * last_name : varchar(255)
   {field} email : varchar(255) <<UK>>
   {field} phone : varchar(255)
 }
-
-entity customer {
+entity customer #E3F0FF {
   * id : bigint <<PK, FK>>
   * loyalty_points : integer
   registered_since : date
 }
-
-entity employee {
+entity employee #E3F0FF {
   * id : bigint <<PK, FK>>
   hire_date : date
   {field} hourly_wage : decimal(8,2)
   {field} * role : varchar(20)
 }
-
-entity area {
+entity area #E6F6E6 {
   * id : bigint <<PK>>
   {field} * name : varchar(255) <<UK>>
   * smoking_allowed : boolean
 }
-
-entity restaurant_table {
+entity restaurant_table #E6F6E6 {
   * id : bigint <<PK>>
   * table_number : integer <<UK>>
   * seats : integer
   * area_id : bigint <<FK>>
 }
-
-entity reservation {
+entity reservation #E6F6E6 {
   * id : bigint <<PK>>
   * customer_id : bigint <<FK>>
   * table_id : bigint <<FK>>
@@ -59,8 +76,7 @@ entity reservation {
   * party_size : integer
   {field} * status : varchar(20)
 }
-
-entity orders {
+entity orders #FFF1D6 {
   * id : bigint <<PK>>
   * table_id : bigint <<FK>>
   * waiter_id : bigint <<FK>>
@@ -68,38 +84,38 @@ entity orders {
   * created_at : timestamp
   {field} * status : varchar(20)
 }
-
-entity order_item {
+entity order_item #FFF1D6 {
   * order_id : bigint <<PK, FK>>
   * menu_item_id : bigint <<PK, FK>>
   * quantity : integer
   {field} * unit_price : decimal(8,2)
   {field} note : varchar(255)
 }
-
-entity menu_item {
+entity menu_item #F3E6FA {
   * id : bigint <<PK>>
   {field} * name : varchar(255)
   {field} * price : decimal(8,2)
   * available : boolean
   * category_id : bigint <<FK>>
 }
-
-entity menu_category {
+entity menu_category #F3E6FA {
   * id : bigint <<PK>>
   {field} * name : varchar(255) <<UK>>
 }
+person ||--o| customer : "ist ein"
+person ||--o| employee : "ist ein"
+area ||--o{ restaurant_table : enthält
+customer ||--o{ reservation : bucht
+restaurant_table ||--o{ reservation : "reserviert"
+restaurant_table ||--o{ orders : "bedient"
+employee ||--o{ orders : bedient
+customer |o--o{ orders : gibt auf
+orders ||--o{ order_item : enthält
+menu_item ||--o{ order_item : "bestellt als"
+menu_category ||--o{ menu_item : gruppiert
 
-person ||--o| customer : "is a"
-person ||--o| employee : "is a"
-area ||--o{ restaurant_table : contains
-customer ||--o{ reservation : books
-restaurant_table ||--o{ reservation : "reserved for"
-restaurant_table ||--o{ orders : "served at"
-employee ||--o{ orders : serves
-customer |o--o{ orders : places
-orders ||--o{ order_item : contains
-menu_item ||--o{ order_item : "ordered as"
-menu_category ||--o{ menu_item : groups
+' --- Layout-Hinweise (keine Beziehungen) ---
+customer -[hidden]right- employee
+reservation -[hidden]right- orders
 @enduml
 ----
