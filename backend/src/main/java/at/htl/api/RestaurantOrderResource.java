@@ -6,6 +6,8 @@ import at.htl.workloads.order.OrderStatus;
 import at.htl.workloads.order.RestaurantOrderService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -51,14 +53,14 @@ public class RestaurantOrderResource {
 
     @POST
     @Transactional
-    public Response create(RestaurantOrderRequest request) {
+    public Response create(@Valid @NotNull RestaurantOrderRequest request) {
         return Response.status(Response.Status.CREATED).entity(orderService.createOrder(request)).build();
     }
 
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, RestaurantOrderRequest request) {
+    public Response update(@PathParam("id") Long id, @Valid @NotNull RestaurantOrderRequest request) {
         RestaurantOrderDTO dto = orderService.updateOrder(id, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

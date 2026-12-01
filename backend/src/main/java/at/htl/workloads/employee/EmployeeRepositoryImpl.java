@@ -3,7 +3,7 @@ package at.htl.workloads.employee;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -31,7 +31,9 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
 
     @Override
     public Employee update(Employee employee) {
-        return entityManager.merge(employee);
+        var merged = entityManager.merge(employee);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -39,6 +41,7 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
         Employee employee = entityManager.find(Employee.class, id);
         if (employee != null){
             entityManager.remove(employee);
+            entityManager.flush();
         }
     }
 

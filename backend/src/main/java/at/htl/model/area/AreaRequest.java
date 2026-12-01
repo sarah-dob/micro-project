@@ -1,6 +1,8 @@
 package at.htl.model.area;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record AreaRequest(
-        String name,
+        @NotBlank String name,
         Boolean smokingAllowed
 ) {}

@@ -5,6 +5,8 @@ import at.htl.model.menucategory.MenuCategoryRequest;
 import at.htl.workloads.menucategory.MenuCategoryService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -46,14 +48,14 @@ public class MenuCategoryResource {
 
     @POST
     @Transactional
-    public Response create(MenuCategoryRequest request) {
+    public Response create(@Valid @NotNull MenuCategoryRequest request) {
         return Response.status(Response.Status.CREATED).entity(menuCategoryService.createMenuCategory(request)).build();
     }
 
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, MenuCategoryRequest request) {
+    public Response update(@PathParam("id") Long id, @Valid @NotNull MenuCategoryRequest request) {
         MenuCategoryDTO dto = menuCategoryService.updateMenuCategory(id, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

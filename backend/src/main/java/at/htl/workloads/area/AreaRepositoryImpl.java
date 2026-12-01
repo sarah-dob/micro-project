@@ -3,7 +3,7 @@ package at.htl.workloads.area;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -30,7 +30,9 @@ public class AreaRepositoryImpl implements AreaRepository{
 
     @Override
     public Area update(Area area) {
-        return entityManager.merge(area);
+        var merged = entityManager.merge(area);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -38,6 +40,7 @@ public class AreaRepositoryImpl implements AreaRepository{
         Area area = entityManager.find(Area.class, id);
         if (area != null){
             entityManager.remove(area);
+            entityManager.flush();
         }
     }
 

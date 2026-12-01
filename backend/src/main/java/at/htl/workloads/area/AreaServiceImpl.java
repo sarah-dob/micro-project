@@ -5,7 +5,7 @@ import at.htl.model.area.AreaRequest;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -26,7 +26,7 @@ public class AreaServiceImpl implements AreaService{
     public AreaDTO createArea(AreaRequest request) {
         Area area = new Area();
         area.setName(request.name());
-        area.setSmokingAllowed(request.smokingAllowed());
+        area.setSmokingAllowed(Boolean.TRUE.equals(request.smokingAllowed()));
 
         areaRepository.add(area);
         return areaMapper.toDto(area);
@@ -53,7 +53,7 @@ public class AreaServiceImpl implements AreaService{
         if (area == null) return null;
 
         area.setName(request.name());
-        area.setSmokingAllowed(request.smokingAllowed());
+        area.setSmokingAllowed(Boolean.TRUE.equals(request.smokingAllowed()));
 
         areaRepository.update(area);
         return areaMapper.toDto(area);

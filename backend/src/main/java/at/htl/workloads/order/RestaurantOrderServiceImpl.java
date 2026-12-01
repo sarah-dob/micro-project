@@ -11,7 +11,7 @@ import at.htl.workloads.restauranttable.RestaurantTableRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -46,7 +46,7 @@ public class RestaurantOrderServiceImpl implements RestaurantOrderService{
 
         if (table == null || waiter == null
                 || (request.customerId() != null && customer == null)) {
-            throw new IllegalArgumentException("Table, waiter or customer not found");
+            throw new IllegalArgumentException("Tisch, Kellner oder Kunde nicht gefunden");
         }
 
         RestaurantOrder order = new RestaurantOrder();
@@ -85,9 +85,12 @@ public class RestaurantOrderServiceImpl implements RestaurantOrderService{
 
         if (table == null || waiter == null
                 || (request.customerId() != null && customer == null)) {
-            throw new IllegalArgumentException("Table, waiter or customer not found");
+            throw new IllegalArgumentException("Tisch, Kellner oder Kunde nicht gefunden");
         }
 
+        if (request.createdAt() != null) {
+            order.setCreatedAt(request.createdAt());
+        }
         order.setStatus(request.status());
         order.setTable(table);
         order.setWaiter(waiter);

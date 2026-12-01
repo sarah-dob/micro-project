@@ -34,7 +34,7 @@ class PersistenceTest {
     @Transactional
     void reservationIsStoredAndLoaded() {
         Area area = createArea();
-        RestaurantTable table = createTable(7, 4, area);
+        RestaurantTable table = createTable(907, 4, area);
         Customer customer = createCustomer();
 
         Reservation reservation = new Reservation();
@@ -52,14 +52,14 @@ class PersistenceTest {
         Reservation loaded = em.find(Reservation.class, reservation.getId());
         assertEquals(ReservationStatus.CONFIRMED, loaded.getStatus());
         assertEquals("Anna", loaded.getCustomer().getFirstName());
-        assertEquals(7, loaded.getTable().getTableNumber());
+        assertEquals(907, loaded.getTable().getTableNumber());
     }
 
     @Test
     @Transactional
     void orderItemIsStoredWithCompositeKey() {
         Area area = createArea();
-        RestaurantTable table = createTable(8, 2, area);
+        RestaurantTable table = createTable(908, 2, area);
         Employee waiter = createWaiter();
 
         MenuCategory category = new MenuCategory();

@@ -8,7 +8,7 @@ import at.htl.workloads.area.AreaRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -33,7 +33,7 @@ public class RestaurantTableServiceImpl implements RestaurantTableService{
         Area area = areaRepository.findById(request.areaId());
 
         if (area == null) {
-            throw new IllegalArgumentException("Area not found");
+            throw new IllegalArgumentException("Bereich nicht gefunden");
         }
 
         RestaurantTable table = new RestaurantTable();
@@ -64,7 +64,7 @@ public class RestaurantTableServiceImpl implements RestaurantTableService{
 
         Area area = areaRepository.findById(request.areaId());
         if (area == null) {
-            throw new IllegalArgumentException("Area not found");
+            throw new IllegalArgumentException("Bereich nicht gefunden");
         }
 
         table.setTableNumber(request.tableNumber());

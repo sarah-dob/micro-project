@@ -3,7 +3,7 @@ package at.htl.workloads.restauranttable;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.util.List;
 
 @ApplicationScoped
@@ -30,7 +30,9 @@ public class RestaurantTableRepositoryImpl implements RestaurantTableRepository{
 
     @Override
     public RestaurantTable update(RestaurantTable restaurantTable) {
-        return entityManager.merge(restaurantTable);
+        var merged = entityManager.merge(restaurantTable);
+        entityManager.flush();
+        return merged;
     }
 
     @Override
@@ -38,6 +40,7 @@ public class RestaurantTableRepositoryImpl implements RestaurantTableRepository{
         RestaurantTable restaurantTable = entityManager.find(RestaurantTable.class, id);
         if (restaurantTable != null){
             entityManager.remove(restaurantTable);
+            entityManager.flush();
         }
     }
 

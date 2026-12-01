@@ -5,6 +5,8 @@ import at.htl.model.restauranttable.RestaurantTableRequest;
 import at.htl.workloads.restauranttable.RestaurantTableService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -43,14 +45,14 @@ public class RestaurantTableResource {
 
     @POST
     @Transactional
-    public Response create(RestaurantTableRequest request) {
+    public Response create(@Valid @NotNull RestaurantTableRequest request) {
         return Response.status(Response.Status.CREATED).entity(tableService.createTable(request)).build();
     }
 
     @PUT
     @Path("/{id}")
     @Transactional
-    public Response update(@PathParam("id") Long id, RestaurantTableRequest request) {
+    public Response update(@PathParam("id") Long id, @Valid @NotNull RestaurantTableRequest request) {
         RestaurantTableDTO dto = tableService.updateTable(id, request);
         return dto == null ? Response.status(404).build() : Response.ok(dto).build();
     }

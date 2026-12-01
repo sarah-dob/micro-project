@@ -1,0 +1,45 @@
+.shell { display: flex; min-height: 100dvh; }
+
+.sidebar {
+  width: 236px; flex: none; position: sticky; top: 0; height: 100dvh; overflow-y: auto;
+  padding: 26px 14px; background: #15211d; color: #e6eeea;
+}
+.brand { display: block; margin: 0 12px 22px; color: #fff; text-decoration: none; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.brand span { color: #8fd3b6; }
+
+.group { margin: 18px 12px 6px; font-size: 12.5px; font-weight: 600; color: #8a9d95; }
+nav a {
+  display: flex; align-items: center; gap: 11px; padding: 9px 12px; margin: 1px 0;
+  border-radius: 10px; color: #b8c7c0; text-decoration: none; font-size: 14.5px; font-weight: 500;
+}
+nav a .icon { color: #7f948b; }
+nav a:hover { background: #1d2c27; color: #fff; }
+nav a.active { background: #24392f; color: #fff; font-weight: 600; }
+nav a.active .icon { color: #8fd3b6; }
+nav a:focus-visible { outline: 2px solid #8fd3b6; outline-offset: -2px; }
+
+.main { flex: 1; min-width: 0; padding: 34px clamp(18px, 3vw, 44px) 56px; }
+
+.toasts { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; z-index: 40; pointer-events: none; }
+.toast {
+  display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 12px;
+  background: #15211d; color: #fff; font-size: 14px; font-weight: 500;
+  box-shadow: 0 10px 30px -12px rgba(10, 20, 16, 0.5); animation: toast-in 180ms ease-out;
+}
+.toast .icon { color: #8fd3b6; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 900px) {
+  .shell { flex-direction: column; }
+  .sidebar {
+    position: sticky; z-index: 20; width: 100%; height: auto; padding: 10px 12px;
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  .brand { margin: 0 10px 0 4px; font-size: 15px; white-space: nowrap; }
+  .brand br { display: none; }
+  .group { display: none; }
+  nav { display: contents; }
+  nav a { white-space: nowrap; padding: 8px 11px; }
+  nav a .icon { display: none; }
+  .main { padding-top: 22px; }
+}
