@@ -25,7 +25,7 @@ class EmployeeResourceTest {
     @Test
     void getByIdReturnsEntity() {
         given()
-            .when().get(PATH + "/1")
+            .when().get(PATH + "/2")
             .then()
             .statusCode(200)
             .body("id", notNullValue());
